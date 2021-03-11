@@ -1,5 +1,3 @@
-# How To: release exodus-rsync
-
 Use the following process to release a new version of exodus-rsync.
 
 ## Overview
