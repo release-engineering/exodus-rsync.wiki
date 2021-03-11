@@ -59,7 +59,7 @@
 
         // BAD - don't do this!
         // Caller will get a bare parser error with no way of telling which file
-        // couldn't be parse.
+        // couldn't be parsed.
         return out, err
 
         // Good!
