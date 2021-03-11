@@ -71,3 +71,4 @@ for any errors.
 
 If required, it is possible to [manually trigger](https://github.com/release-engineering/exodus-rsync/actions/workflows/tag.yml)
 the tag/release workflow (e.g. to retry the release after problems have been resolved).
+It is safe to run the workflow several times; it won't overwrite existing tags or release assets.
