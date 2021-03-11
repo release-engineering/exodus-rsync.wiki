@@ -68,3 +68,6 @@ the new release shows up as expected, with an exodus-rsync binary attached.
 
 If it doesn't appear within ~5 minutes or so, check the GitHub Actions attached to the repo
 for any errors.
+
+If required, it is possible to [manually trigger](https://github.com/release-engineering/exodus-rsync/actions/workflows/tag.yml)
+the tag/release workflow (e.g. to retry the release after problems have been resolved).
