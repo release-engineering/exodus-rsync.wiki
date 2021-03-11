@@ -9,21 +9,25 @@
 - Logs should use fields for all arguments, with the log message itself being
   a fixed string.  For example:
 
-      // BAD - don't do this!
-      logger.Info("Committing " + publish.ID())
+  ```go
+  // BAD - don't do this!
+  logger.Info("Committing " + publish.ID())
 
-      // Good!
-      logger.F("publish", publish.ID()).Info("Committing")
+  // Good!
+  logger.F("publish", publish.ID()).Info("Committing")
+  ```
 
 - Logs at "info" level should generally be a terse summary of what has happened,
   or what is about to happen, with a leading capital letter but no period as it
   is not a full sentence. For example:
 
-      // BAD - don't do this!
-      logger.F("task", task.ID()).Info("the publish task has finished.")
+  ```go
+  // BAD - don't do this!
+  logger.F("task", task.ID()).Info("the publish task has finished.")
 
-      // Good!
-      logger.F("task", task.ID()).Info("Task completed")
+  // Good!
+  logger.F("task", task.ID()).Info("Task completed")
+  ```
 
 - Logs of level "info" and higher will be seen by users in typical scenarios,
   and should use human-readable fields. The default string formatting of Go
@@ -53,19 +57,21 @@
 - Errors should often be wrapped while propagating to add some brief context.
   `fmt.Errorf` with the `%w` directive can be used for this. For example:
 
-      // While loading content from some file...
-      err = dec.Decode(&out)
-      if err != nil {
+  ```go
+  // While loading content from some file...
+  err = dec.Decode(&out)
+  if err != nil {
 
-        // BAD - don't do this!
-        // Caller will get a bare parser error with no way of telling which file
-        // couldn't be parsed.
-        return out, err
+    // BAD - don't do this!
+    // Caller will get a bare parser error with no way of telling which file
+    // couldn't be parsed.
+    return out, err
 
-        // Good!
-        // Caller will know which file couldn't be parsed.
-        return out, fmt.Errorf("parsing %s: %w", path, err)
-      }
+    // Good!
+    // Caller will know which file couldn't be parsed.
+    return out, fmt.Errorf("parsing %s: %w", path, err)
+  }
+  ```
 
   However, when using a library function which returns an error, there is
   generally no way to know ahead of time whether the error will already contain
