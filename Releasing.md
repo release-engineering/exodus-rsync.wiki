@@ -2,7 +2,7 @@ Use the following process to release a new version of exodus-rsync.
 
 ## Overview
 
-- Update CHANGELOG.md with a section for the new version.
+- Update CHANGELOG.md with a section for the new version ([example](https://github.com/release-engineering/exodus-rsync/pull/79/files)).
 - Git tag & GitHub release will automatically be created based on the new version.
 
 The rest of this page explains the steps in more detail.
